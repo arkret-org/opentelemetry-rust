@@ -72,3 +72,10 @@ mod logs;
 #[cfg_attr(docsrs, doc(cfg(feature = "logs")))]
 #[cfg(feature = "logs")]
 pub use logs::*;
+
+fn format_system_time(time: std::time::SystemTime) -> String {
+    match jiff::Timestamp::try_from(time) {
+        Ok(timestamp) => timestamp.strftime("%Y-%m-%d %H:%M:%S%.6f").to_string(),
+        Err(_) => format!("{time:?}"),
+    }
+}

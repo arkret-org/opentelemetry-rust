@@ -1,4 +1,3 @@
-use chrono::{DateTime, Utc};
 use core::fmt;
 use opentelemetry_sdk::error::{OTelSdkError, OTelSdkResult};
 use opentelemetry_sdk::trace::SpanData;
@@ -105,15 +104,15 @@ fn print_spans(batch: Vec<SpanData>) {
         }
         println!("\tKind         : {:?}", &span.span_kind);
 
-        let datetime: DateTime<Utc> = span.start_time.into();
+        let datetime = crate::format_system_time(span.start_time);
         println!(
             "\tStart time   : {}",
-            datetime.format("%Y-%m-%d %H:%M:%S%.6f")
+            datetime
         );
-        let datetime: DateTime<Utc> = span.end_time.into();
+        let datetime = crate::format_system_time(span.end_time);
         println!(
             "\tEnd time     : {}",
-            datetime.format("%Y-%m-%d %H:%M:%S%.6f")
+            datetime
         );
         println!("\tStatus       : {:?}", &span.status);
 
@@ -132,8 +131,8 @@ fn print_spans(batch: Vec<SpanData>) {
             }
             println!("\tEvent #{index}");
             println!("\tName      : {}", event.name);
-            let datetime: DateTime<Utc> = event.timestamp.into();
-            println!("\tTimestamp : {}", datetime.format("%Y-%m-%d %H:%M:%S%.6f"));
+            let datetime = crate::format_system_time(event.timestamp);
+            println!("\tTimestamp : {}", datetime);
 
             event.attributes.iter().enumerate().for_each(|(index, kv)| {
                 if index == 0 {
